@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Tu Carrito - NexView</title>
+  <link rel="stylesheet" href="estilos.css" />
+</head>
+<body>
+  <header class="navbar">
+    <div class="logo">
+      <img src="imagenes/logo.png" alt="Logo NexView" />
+      <h1>NexView</h1>
+    </div>
+  </header>
+
+  <main class="carrito-contenido">
+    <h1>🛒 Tu Carrito de Compras</h1>
+    <div id="lista-carrito"></div>
+    <h2 id="total"></h2>
+    <button id="vaciar">Vaciar Carrito</button>
+  </main>
+
+  <script>
+    const lista = document.getElementById("lista-carrito");
+    const total = document.getElementById("total");
+    const vaciar = document.getElementById("vaciar");
+
+    let carrito = JSON.parse(localStorage.getItem("carrito")) || [];
+
+    function mostrarCarrito() {
+      lista.innerHTML = "";
+      let suma = 0;
+      carrito.forEach(p => {
+        const item = document.createElement("div");
+        item.classList.add("item-carrito");
+        item.innerHTML = `
+          <p><strong>${p.nombre}</strong></p>
+          <p>Cantidad: ${p.cantidad}</p>
+          <p>Precio: $${p.precio}</p>
+          <p>Subtotal: $${(p.precio * p.cantidad).toFixed(2)}</p>
+        `;
+        lista.appendChild(item);
+        suma += p.precio * p.cantidad;
+      });
+      total.textContent = `Total: $${suma.toFixed(2)}`;
+    }
+
+    vaciar.addEventListener("click", () => {
+      carrito = [];
+      localStorage.removeItem("carrito");
+      mostrarCarrito();
+    });
+
+    mostrarCarrito();
+  </script>
+</body>
+</html>

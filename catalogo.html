@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Catálogo NexView</title>
+  <link rel="stylesheet" href="estilos.css">
+  <script type="module" src="https://ajax.googleapis.com/ajax/libs/model-viewer/3.3.0/model-viewer.min.js"></script>
+</head>
+<body>
+  <header class="navbar">
+  <div class="logo">
+    <img src="imagenes/logo.png" alt="Logo NexView">
+    <h1>NexView</h1>
+  </div>
+
+ 
+  
+  <div class="menu-container">
+    <!-- Botón hamburguesa -->
+    <button id="menu-toggle">☰</button>
+
+    <!-- Este es el boton visible SOLO en móviles -->
+    <button id ="modo-movil" class="modo-btn">🌙</button>
+
+    <nav id="nav-links">
+      <a href="index.html">Inicio</a>
+      <a href="contacto.html">Contacto</a>
+      <button id="modo">🌙</button>
+    </nav>
+  </div>
+  </header>
+
+  <main>
+    <section class="catalogo-intro">
+      <h1>Catálogo de Productos</h1>
+      <p>
+        Explora nuestras categorías disponibles. Haz clic en una sección para ver los productos.
+      </p>
+
+       <!-- Solo para móviles -->
+      <div class="catalogo-dropdown">
+        <button id="catalogo-toggle">Selecciona una sección</button>
+        <div id="catalogo-links" class="hidden">
+          <a href="#Laptops">Laptops</a>
+          <a href="#PC-Desktop">PC-Desktop</a>
+          <a href="#Monitores">Monitores</a>
+          <a href="#Teclados">Teclados</a>
+          <a href="#Mouses">Mouses</a>
+          <a href="#Impresoras">Impresoras</a>
+          <a href="#Teléfonos">Teléfonos</a>
+          <a href="#Auriculares">Auriculares</a>
+          <a href="#Microfonos">Microfonos</a>
+          <a href="#Gafas-VR">Gafas VR</a>
+          <a href="#Almacenamiento">Almacenamiento</a>
+          <a href="#WebCam">WebCam</a>
+          <a href="#Parlantes">Parlantes</a>
+          <a href="#Consolas">Consolas</a>
+          <a href="#Mandos">Mandos</a>
+        </div>
+      </div>
+
+      <div class="catalogo-secciones">
+        <a href="#Laptops">Laptops</a>
+        <a href="#PC-Desktop">PC-Desktop</a>
+        <a href="#Monitores">Monitores</a>
+        <a href="#Teclados">Teclados</a>
+        <a href="#Mouses">Mouses</a>
+        <a href="#Impresoras">Impresoras</a>
+        <a href="#Teléfonos">Teléfonos</a>
+        <a href="#Auriculares">Auriculares</a>
+        <a href="#Microfonos">Microfonos</a>
+        <a href="#Gafas-VR">Gafas VR</a>
+        <a href="#Almacenamiento">Almacenamiento</a>
+        <a href="#WebCam">WebCam</a>
+        <a href="#Parlantes">Parlantes</a>
+        <a href="#Consolas">Consolas</a>
+        <a href="#Mandos">Mandos</a>
+      </div>
+    </section>
+
+    <section id="catalogo-productos"></section>
+    <section id="carrito-flotante" class="cerrado">
+      <h2>🛒 Carrito</h2>
+      <div id="carrito-items"></div>
+      <div id="carrito-total"></div>
+      <button id="cerrar-carrito">Cerrar</button>
+    </section>
+
+    <button id="abrir-carrito" class="btn-flotante">🛒 Carrito</button>
+  </main>
+
+  <footer>
+    <p>© 2025 NexView | Innovación en tus manos</p>
+    <p><a href="mailto:info@nexview.com">info@nexview.com</a></p>
+    <p>Av. San Martin #123, Santa Cruz de la Sierra, Bolivia</p>
+  </footer>
+
+
+  <script src="catalogo.js"></script>
+
+</body>
+</html>

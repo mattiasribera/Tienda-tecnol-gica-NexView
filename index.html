@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>NexView</title>
+  <link rel="stylesheet" href="estilos.css">
+</head>
+<body>
+  <header class="navbar">
+  <div class="logo">
+    <img src="imagenes/logo.png" alt="Logo NexView">
+    <h1>NexView</h1>
+  </div>
+  
+  <div class="menu-container">
+    <!-- Botón hamburguesa -->
+    <button id="menu-toggle">☰</button>
+
+    <!-- Este es el boton visible SOLO en móviles -->
+    <button id ="modo-movil" class="modo-btn">🌙</button>
+    
+    <nav id="nav-links">
+      <a href="catalogo.html">Catálogo</a>
+      <a href="contacto.html">Contacto</a>
+      <button id="modo">🌙</button>
+    </nav>
+  </div>
+  </header>
+
+  <main>
+    <section class="intro">
+      <h2>Bienvenido a la experiencia tecnológica con realidad aumentada</h2>
+      <p>Explora nuestros productos en 3D directamente desde tu celular.</p>
+      <a href="catalogo.html" class="btn">Ver catálogo</a>
+    </section>
+    
+    <section class="reseñas">
+      <h2>Opiniones de nuestros clientes</h2>
+      <div class="cards">
+
+        <div class="card">
+          <img src="imagenes/Clientes/cliente1.jpg">
+          <p>“Excelente experiencia, pude ver el producto en 3D antes de comprarlo.”</p>
+          <strong>- Sofía G.</strong>
+        </div>
+
+        <div class="card">
+          <img src="imagenes/Clientes/cliente3.jpg">
+          <p>“La realidad aumentada funciona perfecto en mi celular. ¡Muy innovador!”</p>
+          <strong>- Marcos R.</strong>
+        </div>
+
+        <div class="card">
+          <img src="imagenes/Clientes/cliente2.jpg">
+          <p>“Fácil de usar y productos de alta calidad.”</p>
+          <strong>- Carla P.</strong>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <footer>
+    <p>© 2025 NexView | Innovación en tus manos</p>
+    <p><a href="mailto:info@nexview.com">info@nexview.com</a></p>
+    <p>Av. San Martin #123, Santa Cruz de la Sierra, Bolivia</p>
+  </footer>
+
+  <script>
+  // === MODO OSCURO ===
+  const modoBtns = document.querySelectorAll('#modo, #modo-movil');
+  const body = document.body;
+
+  // Cargar estado guardado
+  if (localStorage.getItem('modoOscuro') === 'true') {
+    body.classList.add('oscuro');
+    modoBtns.forEach(btn => btn.textContent = '☀️');
+  } else {
+    modoBtns.forEach(btn => btn.textContent = '🌙');
+  }
+
+  // Evento para ambos botones
+  modoBtns.forEach(btn => {
+    btn.addEventListener('click', () => {
+      body.classList.toggle('oscuro');
+      const oscuroActivo = body.classList.contains('oscuro');
+      localStorage.setItem('modoOscuro', oscuroActivo);
+
+      // Cambia íconos
+      modoBtns.forEach(boton => {
+        boton.textContent = oscuroActivo ? '☀️' : '🌙';
+      });
+    });
+  });
+
+  // === MENÚ HAMBURGUESA ===
+  const btnMenu = document.getElementById('menu-toggle');
+  const navLinks = document.getElementById('nav-links');
+
+  btnMenu.addEventListener('click', () => {
+    navLinks.classList.toggle('show');
+  });
+</script>
+
+</body>
+</html>
