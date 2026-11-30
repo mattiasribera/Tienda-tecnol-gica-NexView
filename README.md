@@ -56,3 +56,7 @@ Proyecto de práctica de frontend; la tienda, los productos, los precios, las re
 - No hay backend: el carrito vive solo en el navegador y no existe proceso de pago.
 - El formulario de contacto no envía datos (`action="#"`).
 - `carrito.html` no está enlazada desde el menú y muestra los precios con `$` en lugar de `Bs`.
+
+## Licencia
+
+Código bajo licencia MIT: ver [`LICENSE`](./LICENSE). Los modelos 3D (`.glb`) y las imágenes de productos no están cubiertos por esta licencia y pertenecen a sus respectivos autores.
