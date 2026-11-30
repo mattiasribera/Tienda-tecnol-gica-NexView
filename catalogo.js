@@ -168,6 +168,7 @@ const abrirCarritoBtn = document.getElementById("abrir-carrito");
 const cerrarCarritoBtn = document.getElementById("cerrar-carrito");
 
 function mostrarCarrito() {
+  localStorage.setItem("carrito", JSON.stringify(carrito));
   contenedorCarrito.innerHTML = "";
   if(carrito.length === 0){
     contenedorCarrito.innerHTML = "<p>Tu carrito está vacío</p>";
@@ -188,7 +189,6 @@ function mostrarCarrito() {
 
   const total = carrito.reduce((acc, p) => acc + p.precio*p.cantidad, 0);
   contenedorTotal.innerHTML = `Total: Bs ${total}`;
-  localStorage.setItem("carrito", JSON.stringify(carrito));
 }
 
 // Eventos botones agregar
